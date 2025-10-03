@@ -1,0 +1,1 @@
+Purchase Order Management System in PHP (MVC pattern). Roles: requester, approver, admin.

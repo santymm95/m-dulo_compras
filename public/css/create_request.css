@@ -1,0 +1,329 @@
+/* ===== Variables de diseño ===== */
+:root {
+  --primary: #215ba0;
+  --primary-dark: #3a56d4;
+  --accent: #4895ef;
+  --danger: #f72585;
+  --success: #4cc9f0;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --gray: #6c757d;
+  --gray-light: #e9ecef;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Estructura principal ===== */
+.request-form {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin: 0 auto;
+  max-width: 1200px;
+  border: 1px solid var(--gray-light);
+}
+
+
+.request-form h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+/* ===== Encabezado PDF ===== */
+.pdf-header-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--gray-light);
+}
+
+.pdf-header-logo {
+  width: 120px;
+  vertical-align: middle;
+}
+
+.pdf-header-logo-img {
+  height: 60px;
+  object-fit: contain;
+}
+
+.pdf-header-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--primary);
+  padding: 0 1rem;
+  vertical-align: middle;
+}
+
+.pdf-header-info {
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--gray);
+  vertical-align: middle;
+}
+
+.pdf-header-info-table {
+  width: 100%;
+}
+
+.pdf-header-info-table td {
+  padding: 0.25rem 0;
+  white-space: nowrap;
+}
+
+/* ===== Fila superior del formulario ===== */
+.form-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.0rem;
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+}
+
+.form-row-top .form-group {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+/* ===== Campos en fila horizontal ===== */
+.form-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  flex: 0 0 auto;
+  min-width: 180px;
+  max-width: 220px;
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  color: var(--dark);
+  font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group select,
+textarea.form-control {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  background-color: white;
+  font-family: "Inter", sans-serif;
+  transition: var(--transition);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+input[readonly] {
+  background-color: var(--gray-light);
+  cursor: not-allowed;
+}
+
+/* ===== Estilos especiales ===== */
+#numero_requerimiento {
+  background-color: #e9ecef;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+#solicitante,
+#fecha {
+  background-color: #f8f9fa;
+}
+
+.btn {
+    position: relative;
+    padding: 12px 24px;
+    background-color: #215ba0;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background-color: #3a56d4;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+ 
+}
+
+.btn .fa-paper-plane {
+    margin-right: 8px;
+    transition: all 0.5s ease;
+}
+
+.btn:hover .fa-paper-plane {
+    transform: translateX(5px) translateY(-5px) rotate(30deg);
+}
+
+/* Efecto de envío al hacer clic */
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:active .fa-paper-plane {
+    animation: fly 1.5s ease-in-out;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    40% {
+        transform: translateX(50px) translateY(-20px) rotate(60deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(150px) translateY(-50px) rotate(90deg);
+        opacity: 0;
+    }
+}
+
+/* Efecto de onda al hacer clic */
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* ===== Scroll personalizado horizontal ===== */
+.form-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.form-row::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.minimal-btn {
+  min-width: 22px !important;
+  min-height: 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0;
+  font-size: 0.95rem !important;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.minimal-btn:active {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+
+.btn-add-row.minimal-btn:hover {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+.btn-remove-row.minimal-btn:hover {
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+
+#pedido-rows .pedido-row {
+  margin-bottom: 0.2rem !important;
+  position: relative;
+  align-items: flex-end;
+}
+
+#pedido-rows .pedido-actions {
+  position: static !important;
+  margin-left: auto;
+  justify-content: center;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .pdf-header-table {
+    display: block;
+  }
+
+  .pdf-header-logo,
+  .pdf-header-title,
+  .pdf-header-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .form-row-top {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .form-row {
+    flex-wrap: wrap;
+    overflow-x: unset;
+  }
+
+  .form-group {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .request-form {
+    padding: 1rem;
+  }
+}

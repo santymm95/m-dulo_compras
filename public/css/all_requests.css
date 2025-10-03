@@ -1,0 +1,156 @@
+:root {
+  --primary: #215ba4;
+  --secondary: #41a335;
+  --bg-light: #f9fafb;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --transition: 0.2s ease-in-out;
+  --nav-height: 70px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 80px;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+ 
+ 
+/* ========== TABLAS ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+}
+
+th, td {
+  padding: 12px 16px;
+  font-size: 0.96rem;
+  text-align: left;
+}
+
+th {
+  background: #f4f6f8;
+  color: var(--primary);
+}
+
+tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+tr:hover {
+  background: #e0f2ff;
+}
+
+/* ========== DETALLES EXPANDIBLES ========== */
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.clickable-row:hover {
+  background-color: #f0f6ff;
+}
+
+.details-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background-color: #f9fafb;
+}
+
+.details-wrapper.open {
+  max-height: 1000px;
+}
+
+.details-content {
+  padding: 16px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-content strong {
+  color: var(--primary);
+}
+
+/* ========== SUBTABLAS (items-table) ========== */
+.items-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+}
+
+.items-table th, .items-table td {
+  padding: 8px 10px;
+  font-size: 0.92rem;
+  border: 1px solid #e5e7eb;
+}
+
+.items-table th {
+  background: #eaf1fb;
+  color: var(--primary);
+}
+
+.items-table tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.items-table tr:hover {
+  background: #e0f2ff;
+}
+
+/* ========== BOTÓN GENERAL ========== */
+.btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: #174075;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .topnav {
+    padding: 0 16px;
+  }
+
+  #sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width);
+    z-index: 1050;
+  }
+
+  #sidebar.active {
+    transform: translateX(0);
+  }
+
+  main {
+    margin-left: 0;
+    padding: 24px 16px;
+  }
+
+  #sidebar:hover ~ main {
+    margin-left: 0;
+  }
+}

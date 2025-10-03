@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteBase /compras/
+
+# Si no está en /public, redirigir allá
+RewriteCond %{REQUEST_URI} !^/compras/public
+RewriteRule ^(.*)$ /compras/public/$1 [L]

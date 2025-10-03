@@ -1,0 +1,206 @@
+ 
+/* Variables de diseño */
+:root {
+    --color-primario: #215ba0;
+    --color-primario-hover: #3a56d4;
+    --color-secundario: #f8f9fa;
+    --color-secundario-hover: #e9ecef;
+    --color-texto: #212529;
+    --color-texto-secundario: #6c757d;
+    --color-borde: #dee2e6;
+    --sombra-popup: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --transicion-rapida: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transicion-media: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estilos base del popup */
+.popup-observacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transicion-media);
+    backdrop-filter: blur(0px);
+    background: rgba(0, 0, 0, 0);
+}
+
+.popup-observacion.active {
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.popup-contenedor {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.popup-contenido {
+    background: #fff;
+    padding: 1.75rem;
+    border-radius: 12px;
+    min-width: 380px;
+    max-width: 90vw;
+    box-shadow: var(--sombra-popup);
+    position: relative;
+    transform: translateY(20px) rotateX(5deg);
+    opacity: 0;
+    transition: var(--transicion-media);
+    border: 1px solid var(--color-borde);
+}
+
+.popup-observacion.active .popup-contenido {
+    transform: translateY(0) rotateX(0);
+    opacity: 1;
+}
+
+.popup-cerrar {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-texto-secundario);
+    transition: var(--transicion-rapida);
+}
+
+.popup-cerrar:hover {
+    background: var(--color-secundario);
+    color: var(--color-texto);
+    transform: rotate(90deg);
+}
+
+.popup-cerrar svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.popup-titulo {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.popup-textarea {
+    width: 90%;
+    margin:auto;
+    min-height: 120px;
+    resize: vertical;
+    padding: 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transicion-rapida);
+    color: var(--color-texto);
+}
+
+.popup-textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+.popup-acciones {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.popup-btn {
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transicion-rapida);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.popup-btn-cancelar {
+    background: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+.popup-btn-cancelar:hover {
+    background: var(--color-secundario-hover);
+    transform: translateY(-1px);
+}
+
+.popup-btn-enviar {
+    background: var(--color-primario);
+    color: white;
+    box-shadow: 0 2px 4px rgba(67, 97, 238, 0.2);
+}
+
+.popup-btn-enviar:hover {
+    background: var(--color-primario-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(67, 97, 238, 0.3);
+}
+
+.popup-btn-enviar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Efecto de carga para el botón enviar */
+.popup-btn-enviar.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.popup-btn-enviar.loading::after {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .popup-contenido {
+        min-width: 90vw;
+        padding: 1.25rem;
+    }
+    
+    .popup-acciones {
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+    }
+    
+    .popup-btn {
+        width: 100%;
+    }
+}
+ 
